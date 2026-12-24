@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mes condidateures-stagefinder</title>
+<link rel="styleheet"href="style.css"   
+</head>
+<body>
+    <h1>mes condidateures</h2>
+        <div id="listecondidateures">
+            <script>
+                let condidateures = json.parse(localStorage.getItem("condidateures")) || [];
+
+            
+            let liste=document.getElementById("listecondidateures");
+            liste,innerhtml="";
+            
+              
+        
+
+            if (condidateures.lenght===0){
+                liste.textContent="aucun condidateure";
+            }
+            else{
+                condidateures.foreach(function(nomoffre)
+            {
+                    let p = document.creatElement("p");
+                    p.textcontent = offre;
+                    liste.appendChild(P);
+            });
+            }
+            
+            
+            
+
+            </script>
+
+        </div>
+       < a href="index.html">retour oux offres</a>
+    
+</body>
+</html>

@@ -1,0 +1,123 @@
+alert("bienvenue sur stage etudiant");
+let btn=document.getElementById("btn");
+
+btn.addEventListener("click", function () {
+
+
+    let titre = document.getElementById("titre");
+titre.textContent="bien venu dons mon projet";
+titre.style.color="red";
+});
+let btn2=document.getElementById("btn2");
+
+btn2.addEventListener("click",function() {
+    let info=document.getElementById("info");
+    info.style.display="none";
+});
+let buttons = document.querySelectorAll(".details");
+buttons.forEach(function(button){
+   button.addEventListener("click", function () {
+    window.location.href=" http://www.linkedin.com/jobs";
+    });
+});
+
+let btnrecherche = document.getElementById("btnrecherche");
+let recherche = document.getElementById("recherche");
+
+btnrecherche.onclick=function(){
+    let mot=document.getElementById("recherche").value.toLowerCase();
+    let offres=document.querySelectorAll(".offres");
+    offres.forEach(function (offre){
+        let texte=offre.innerText.toLowerCase();
+        if(texte.includes(mot)){
+                        offre.style.display="block";
+        }else{
+            offre.style.display="none";
+        }
+        }); 
+        
+    };
+
+let postuler = document.querySelectorAll(".postuler");
+let favori = document.querySelectorAll(".favori");
+postuler.forEach(function (btn) {
+    btn.onclick=function(){
+
+this.textContent="candidateur envoyee";
+let offres=JSON.parse(localStorage.getItem("condidateures"))||[];
+let nomoffre=this.parentElement.textContent;
+offres.push(nomoffre);
+        let condidateures = json.parse(localStorage.getItem("condidateures")) || [];
+        if(offre){
+            condidateures.push(offre);
+        }
+        
+
+localStorage.setItem("condidateures",JSON.stringify(condidateures));
+
+
+
+        };
+
+
+    });
+favori.forEach(function (btn){
+    btn.onclick = function (){
+
+    if(this.textContent==="ajouter aux favoris"){
+        this.textContent = "ajoute aux favoris";
+    }else{
+        this.textContent="ajouter aux favoris";
+    }
+};
+});
+document.getElementById("enregistrer").onclick=function(){
+    let nom=document.getElementById("nom").value;
+    let formation= document.getElementById("formation").value;
+    let ville = document.getElementById("ville").value;
+    console.log(nom,formation,ville);
+  
+
+
+    alert("profil enregistre avec succe");
+    document.getElementById("resultatprofil").innerHTML = "<p>nom:" + nom + "</p>"+"<p>formation:"
+        + formation + "</p>" + "<p>ville:" + ville + "</p>";
+        document.getElementById("modifier").onclick=function(){
+            document.getElementById("nom").value="";
+            document.getElementById("formation").value="";
+            document.getElementById("ville").value="";
+            document.getElementById("resultatprofil").innerHTML="";
+            document.getElementById("nom").focus();
+        }
+document.querySelectorAll(".postuler").foreach(function(button){
+button.addEventlistener("click",function(){
+    
+    let condidateures=document.getElementById("condidateures");
+    if( condidateures.textContent.includes("eandidat")){
+        condidateures.innerHTML="";
+    }
+    let p=document.creatElement("p");
+    p.textContent="condidateures envoyee";
+
+    condidateures.appendChild(p);
+});
+
+});
+};
+let effacerrecherche=document.getElementById("effacerrecherche");
+effacerrecherche.addEventListener("click",function(){
+document.getElementById("recherche").value= "";
+});
+document.getElementById("recherche").value= "";
+document.getElementById("btnrecherche").click();
+
+
+
+
+
+
+
+
+
+
+

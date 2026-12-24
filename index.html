@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+   <script src="https://unpkg.com/react@17/umd/react.development.js"crossorigin></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone@7.12.9/babel.min.js"></script>
+
+
+
+</head>
+<body>
+<div>
+
+    <h1>stagefinder</h1>
+
+    <p>trouver votre stage facillement</p>
+ 
+        <button id="btn">click ici</button>
+    <h2 id="titre">ofppt</h2>
+    <button id="btn2">afficher</button>
+    </div>
+    
+       <div id="info">
+    
+    
+        <p>bienvenue dons mon projet</p>
+    </div>
+  
+    <div>
+        <input type="text" id="recherche" placeholder="recherche un stage">
+        <button id="effacerrecherche">effacer</button>
+        <button id="btnrecherche">recherche</button>
+
+    </div>
+<a href="index.php" class="btn-php">Espace Candidatures (PHP)</a>
+    <h2>offre de stage</h2>
+    <div class="offres">
+        <h3>stage developpement web</h3>
+        <p>entreprise:tec maroc</p>
+        <p>ville:casablanca</p>
+        <a href="http://www.linkedin.com/" target="_blank">
+        <button >voir details</button></a>
+
+        <button class="postuler">postuler</button>
+        <button class="favori">ajouter aux favoris</button>
+    </div>
+    <div class="offres">
+        <h3>stage devellopement javascript</h3>
+        <p>entrprise:digitale solutions</p>
+        <p>ville:rabat</p>
+        <button>voir details</button>
+        <button class="postuler">postuler</button>
+        <button class="favori">ajouter aux favoris</button>
+
+    </div>
+    <div class="offres">
+        <h3>stage cybersecurite</h3>
+
+        <p>entrprise:securise maroc</p>
+        <p>ville:marrakech</p>
+        <button>voir details</button>
+        <button class="postuler">postuler</button>
+        <button class="favori">ajouter aux favoris</button>
+</div>
+<div class="offres">
+    <h3>stage administration admin</h3>
+
+    <p>entrprise:it service maroc</p>
+    <p>  ville:tanger</p>
+    <button class="details">voir detail</button>
+    <button class="postuler">postuler</button>
+    <button class="favori">ajouter aux favoris</button>
+
+    </div>
+    <h2>mon profil</h2>
+    <div id="profil">
+        <input type="text"id="nom" placeholder="votre nom">
+            <input type="text" id="formation"placeholder="votre formation">
+                <input type="text" id="ville" placeholder="votre ville">
+                <button id="enregistrer">enregistrer</button>
+
+    
+    <div id="resultatprofil"></div>
+    <button id="modifier">modifier</button>
+    <h2>mes condidateur</h2>
+    <button class="postuler">postuler</button>
+        
+       <button style=" background-color: #2563eb;
+        color: #ffffff;
+        border:none;
+        border-radius: 8px;
+        cursor: pointer;">postuler</button>
+    <div id="condidateures" >
+        <p id="aucun">aucun condidateur pour le moment</p></div>
+        
+        <section id="mescondidateurs">
+        <h2>mes condidateures</h2>
+        <p>aucun condidateur pour le moment</p>
+        
+    </section>
+</div>
+
+        
+            <div id="app"></div>
+        
+            <script type="text/babel">
+                function App() {
+                    const [recherche, setRecherche] = React.useState("");
+                    const [offreChoisie, setOffreChoisie] = React.useState(null);
+                    const [favoris, setFavoris] = React.useState([]);
+                
+                
+
+                    const [candidatures, setCandidatures] = React.useState(() => {
+                        try {
+                            return JSON.parse(localStorage.getItem("candidatures") || "[]");
+                        } catch (e) {
+                            return [];
+                        }
+                    });
+
+                    const offres = [
+                        { id: 1, titre: "Développement Web", entreprise: "Tech Maroc", ville: "Casablanca", description: "Développement de sites web." },
+                        { id: 2, titre: "Développement Laravel", entreprise: "Digital Plus", ville: "Béni Mellal", description: "Création d'applications avec Laravel." },
+                        { id: 3, titre: "Développement React", entreprise: "Web Solutions", ville: "Rabat", description: "Création d'interfaces avec React." }
+                    ];
+
+                    const resultats = offres.filter(offre =>
+                        (offre.titre + offre.entreprise + offre.ville)
+                            .toLowerCase()
+                            .includes(recherche.toLowerCase())
+                    );
+
+                    function ajouterFavori(id) {
+                        const nouveauxFavoris=favoris.includes(id)?favoris.filter(f=>f !==id):[...favoris,id];
+                        setFavoris(nouveauxFavoris);
+                        localStorage.setItem("favoris",JSON.stringify(nouveauxFavoris)
+                       
+                        
+                        );
+                    }
+
+                    function postuler(offre) {
+                        if (candidatures.some(c => c.id === offre.id)) {
+                            alert("Vous avez déjà postulé !");
+                            return;
+                        }
+
+                        const nouvelles = [...candidatures, offre];
+                        setCandidatures(nouvelles);
+                        try {
+                            localStorage.setItem("candidatures", JSON.stringify(nouvelles));
+                        } catch (e) {
+                            console.error(e);
+                        }
+                        alert("Candidature envoyée !");
+                    }
+
+                    return (
+                        <div style={{ padding: "20px", fontFamily: "Arial" }}>
+                            <h1>StageFinderX</h1>
+                            <h2>Nos offres de stage</h2>
+
+                            <input
+                                type="text"
+                                placeholder="Rechercher un stage..."
+                                value={recherche}
+                                onChange={e => setRecherche(e.target.value)}
+                                style={{ padding: "8px", width: "300px", marginBottom: "15px" }}
+                            />
+
+                            {offreChoisie ? (
+                                <div style={{ border: "1px solid #ccc", padding: "15px", borderRadius: "5px" }}>
+                                    <h2>{offreChoisie.titre}</h2>
+                                    <p><strong>Entreprise :</strong> {offreChoisie.entreprise}</p>
+                                    <p><strong>Ville :</strong> {offreChoisie.ville}</p>
+                                    <p>{offreChoisie.description}</p>
+                                    <button onClick={() => postuler(offreChoisie)} style={{ marginRight: "10px" }}>Postuler</button>
+                                    <button onClick={() => setOffreChoisie(null)}>Retour</button>
+                                </div>
+                            ) : (
+                                <div>
+                                    {resultats.map(offre => (
+                                        <div key={offre.id} style={{ border: "1px solid #eee", padding: "10px", marginBottom: "10px", borderRadius: "5px" }}>
+                                            <h3>{offre.titre}</h3>
+                                            <p>{offre.entreprise} - {offre.ville}</p>
+                                            <button onClick={() => setOffreChoisie(offre)} style={{ marginRight: "10px" }}>Voir détails</button>
+                                            <button onClick={() => ajouterFavori(offre.id)}>
+                                                {favoris.includes(offre.id) ? "♥ Favori" : "♡ Ajouter aux favoris"}
+                                            </button>
+                                        </div>
+                                    ))}
+
+                                    {resultats.length === 0 && <p>Aucune offre trouvée.</p>}
+                                </div>
+                            )}
+
+                            <h2 style={{ marginTop: "30px" }}>Mes candidatures : {candidatures.length}</h2>
+                            {candidatures.map(c => (
+                                <p key={c.id}>✓ {c.titre} - {c.entreprise}</p>
+                            ))}
+
+                            <h3>mes favoris</h3>
+                            {
+                                offres
+                                .filter(offre=>favoris.includes(offre.id)).map(offre=>(<p key={offre.titre}>{offre.entreprise}</p>
+                                ))
+                            }
+                            <p>nombre de favorise:{favoris.lenght}</p>
+                        </div>
+                    );
+                }
+
+                ReactDOM.render(<App />, document.getElementById("app"));
+            </script>
+            <script src="script,js"></script>
+            </head>
+        </body>
+        
+        </html>

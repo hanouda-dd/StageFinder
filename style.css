@@ -1,0 +1,91 @@
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 30px;
+    background-color: #ffffff !important;
+    color: #333333;
+}
+
+h1 {
+    font-size: 32px;
+    color: #2563eb;
+    text-align: center;
+}
+
+p {
+    font-size: 18px;
+    color: #555555;
+    background-color: transparent !important;
+}
+
+
+input {
+    padding: 12px;
+    width: 90%;
+    max-width: 400px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin: 15px 0;
+    background-color: #ffffff;
+    color: #333333;
+}
+
+
+.offres {
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 600px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.offres h3 {
+    color: #1e293b;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.offres p {
+    color: #475569;
+    margin: 8px 0;
+}
+
+
+button,
+input[type="button"],
+input[type="submit"],
+.offres button,
+.postuler,
+.voir-details {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+    font-size: 16px !important;
+    font-weight: bold !important;
+    padding: 10px 20px !important;
+    border: none !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    display: inline-block !important;
+    text-decoration: none !important;
+}
+
+
+button:hover,
+.offres button:hover,
+.postuler:hover {
+    background-color: #1d4ed8 !important;
+}
+button:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+.postuler:hover,
+.voir-details:hover,
+.offres button:hover {
+    background-color: #ec4899 !important;
+
+    transition: background-color 0.3s ease !important;
+}
